@@ -18,12 +18,15 @@ scrape_configs:
       static_configs:
         - targets: ['<%= @prometheusConfig['host'] %>:<%= @prometheusConfig['port'] %>']
 
-<% @prometheusConfig['exporters'].each do |exporter, config| -%>
-    - job_name: '<%= exporter %>'
+<% @prometheusConfig['exporters'].each do |exporter, exporterConfig| -%>
+    - job_name: '<%= exporterConfig['name'] %>'
+<% if exporterConfig['scheme'] -%>
+      scheme: <%= exporterConfig['scheme'] %>
+<% end -%>
       static_configs:
-        - targets: <%= config['targets'] %>
+        - targets: <%= exporterConfig['targets'] %>
 
-<% if exporter == 'blackbox' -%>
+<% if exporterConfig['type'] == 'blackbox-exporter' -%>
       metrics_path: /probe
       relabel_configs:
         - source_labels: [__address__]
@@ -31,11 +34,15 @@ scrape_configs:
         - source_labels: [__param_target]
           target_label: instance
         - target_label: __address__
-          replacement: <%= config['blackboxUrl'] %>
+          replacement: <%= exporterConfig['blackboxUrl'] %>
 <% end -%>
 
-<% if exporter == 'mercure' -%>
+<% if exporterConfig['type'] == 'mercure-exporter' -%>
       metrics_path: '/metrics'
+<% end -%>
+
+<% if exporterConfig['type'] == 'vs-mariadb-exporter' -%>
+      metrics_path: '/prometheus-exporter/mariadb'
 <% end -%>
 
 <% end -%>

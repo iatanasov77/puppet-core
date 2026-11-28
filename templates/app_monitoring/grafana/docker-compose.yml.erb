@@ -43,9 +43,9 @@ services:
 
 <% @config['dataSources']['prometheus']['exporters'].each do |exporter, exporterConfig| -%>
 
-<% if exporter == 'node' -%>
-    node-exporter:
-        image: prom/node-exporter:<%= @config['dataSources']['prometheus']['exporters']['node']['version'] %>
+<% if exporterConfig['type'] == 'node-exporter' -%>
+    <%= exporterConfig['name'] %>:
+        image: prom/node-exporter:<%= exporterConfig['version'] %>
         container_name: node-exporter
         restart: unless-stopped
         
@@ -70,9 +70,9 @@ services:
             - grafana-net
 <% end -%>
 
-<% if exporter == 'blackbox' -%>
-    blackbox-exporter:
-        image: prom/blackbox-exporter:<%= @config['dataSources']['prometheus']['exporters']['blackbox']['version'] %>
+<% if exporterConfig['type'] == 'blackbox-exporter' -%>
+    <%= exporterConfig['name'] %>:
+        image: prom/blackbox-exporter:<%= exporterConfig['version'] %>
         container_name: blackbox-exporter
         restart: unless-stopped
         
