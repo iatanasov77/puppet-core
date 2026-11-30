@@ -15,7 +15,7 @@ define vs_core::app_monitoring::grafana_dashboard (
     $command = "${command1} ${command2} ${command4}"
     
     Exec { "Install Dashboard ${dashboard}":
-        command => $command,
-        returns => [0, 56],
+        command => "${command} 2>&1 | tee /opt/grafana/debug/${dashboard}.txt",
+        # returns => [0, 56],
     }
 }

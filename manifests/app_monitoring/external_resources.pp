@@ -4,13 +4,13 @@ class vs_core::app_monitoring::external_resources (
 ) {
     $volumes.each |String $name| {
         docker_volume { $name:
-            * => { 'ensure' => 'present' },
+            * => { 'ensure' => 'present', require => Class['docker'] },
         }
     }
     
     $networks.each |String $name| {
         docker_network { $name:
-            * => { 'ensure' => 'present', driver => 'bridge' },
+            * => { 'ensure' => 'present', driver => 'bridge', require => Class['docker'] },
         }
     }
 }

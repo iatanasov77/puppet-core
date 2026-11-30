@@ -12,6 +12,5 @@ class vs_core::app_monitoring::grafana_password (
     
     Exec { "Change Grafana Admin Password":
         command => $command,
-        returns => [0, 56],
     }
 }

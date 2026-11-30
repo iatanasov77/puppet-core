@@ -21,9 +21,6 @@ class vs_core::app_monitoring::grafana (
     class { 'vs_core::app_monitoring::external_resources':
         volumes     => $config['volumes'],
         networks    => $config['networks'],
-        require         => [
-            Service['docker']
-        ],
     }
     
     File { 'grafana_docker_compose_file':
@@ -54,9 +51,9 @@ class vs_core::app_monitoring::grafana (
         group   => root,
         mode    => '0644',
         content => template( 'vs_core/app_monitoring/grafana/docker_compose.service.erb' ),
-        require => Docker_compose['grafana_docker_compose'],
         notify  => [
             Exec['daemon-reload'],
+            Service['grafana'],
         ],
     }
     
@@ -74,10 +71,7 @@ class vs_core::app_monitoring::grafana (
     class { 'vs_core::app_monitoring::grafana_create_dashboards':
         grafanaHost => "${facts['hostname']}:${config['port']}",
         dashboards  => $config['dashboards'],
-        require     => [
-            Class['vs_core::app_monitoring::grafana_config'],
-            Service['grafana'],
-        ],
+        stage       => 'after-main',
     }
     
     /*
@@ -87,5 +81,6 @@ class vs_core::app_monitoring::grafana (
         grafanaHost => "${facts['hostname']}:${config['port']}",
         newPassword => $config['password'],
         require     => Class['vs_core::app_monitoring::grafana_create_dashboards'],
+        stage       => 'after-main',
     }
 }

@@ -104,22 +104,15 @@ class vs_core::app_monitoring::grafana_config (
     }
     
     if ( $config['dataSources']['prometheus']['enabled'] ) {
-        File { 'monitoring_grafana_dashboard_blackbox_prometheus':
-            path    => "${grafanaDirectory}/dashboards/blackbox_prometheus.json",
-            owner   => root,
-            group   => root,
-            mode    => '0644',
-            content => template( 'vs_core/app_monitoring/grafana/dashboards/blackbox_prometheus.json.erb' ),
-            require => File['monitoring_grafana_dashboards'],
-        }
-        
-        File { 'monitoring_grafana_dashboard_mercure_prometheus':
-            path    => "${grafanaDirectory}/dashboards/mercure_prometheus.json",
-            owner   => root,
-            group   => root,
-            mode    => '0644',
-            content => template( 'vs_core/app_monitoring/grafana/dashboards/mercure_prometheus.json.erb' ),
-            require => File['monitoring_grafana_dashboards'],
+        $config['dashboards'].each |String $dashboard| {
+            wget::fetch { "monitoring_grafana_dashboard_${dashboard}":
+                source      => "http://downloads.vankosoft.org/dashboards/0-${dashboard}.json",
+                destination => "${grafanaDirectory}/dashboards/${dashboard}.json",
+                verbose     => true,
+                mode        => '0644',
+                cache_dir   => '/var/cache/wget',
+                require => File['monitoring_grafana_dashboards'],
+            }
         }
     }
 }
