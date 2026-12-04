@@ -22,10 +22,12 @@ class vs_core::docker (
         ensure          => 'present',
         version         => "${config['version']}",
         docker_users    => $config['docker_users'],
+        dns             => $config['dns'],
         tcp_bind        => $tcp_bind,
         
         stage           => $dockerInstallStage,
     }
+    -> Docker::Run<||>
     
     if 'dockerhubUser' in $config and 'accessToken' in $config {
         Exec { 'Login into Docker Hub':

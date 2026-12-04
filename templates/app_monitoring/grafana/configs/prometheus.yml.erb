@@ -15,26 +15,46 @@ alerting:
 
 scrape_configs:
     - job_name: 'prometheus'
+      # scheme: <%= @prometheusConfig['scheme'] %>
       static_configs:
         - targets: ['<%= @prometheusConfig['host'] %>:<%= @prometheusConfig['port'] %>']
 
 <% @prometheusConfig['exporters'].each do |exporter, exporterConfig| -%>
     - job_name: '<%= exporterConfig['name'] %>'
+
+<% if exporterConfig['tls'] -%>
+      tls_config:
+          insecure_skip_verify: <%= exporterConfig['skipVerify'] %>
+<% if exporterConfig['sslCrt'] -%>
+          # ca_file: <%= exporterConfig['sslCrt'] %>
+          cert_file: /etc/prometheus/<%= exporterConfig['sslCrt'] %>
+          key_file: /etc/prometheus/<%= exporterConfig['sslKey'] %>
+<% end -%>
+
+<% end -%>
+
 <% if exporterConfig['scheme'] -%>
       scheme: <%= exporterConfig['scheme'] %>
 <% end -%>
+
       static_configs:
         - targets: <%= exporterConfig['targets'] %>
 
 <% if exporterConfig['type'] == 'blackbox-exporter' -%>
       metrics_path: /probe
+      params:
+        module: [http_2xx]
       relabel_configs:
         - source_labels: [__address__]
           target_label: __param_target
-        - source_labels: [__param_target]
+        - regex: (?:https?://)?([^:/]+)(?::\d+)?(?:/.*)?
+          replacement: ${1}
+          source_labels:
+            - __param_target
           target_label: instance
-        - target_label: __address__
-          replacement: <%= exporterConfig['blackboxUrl'] %>
+          
+        - replacement: <%= exporterConfig['blackboxUrl'] %>
+          target_label: __address__
 <% end -%>
 
 <% if exporterConfig['type'] == 'mercure-exporter' -%>

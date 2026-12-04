@@ -82,6 +82,12 @@ services:
         expose:
             - <%= exporterConfig['port'] %>
         
+        command:
+            - --config.file=/etc/blackbox/blackbox.yml
+
+        volumes:
+            - ./configs/blackbox.yml:/etc/blackbox/blackbox.yml
+        
         networks:
             - grafana-net
 <% end -%>
@@ -98,6 +104,11 @@ services:
             - alertmanager
         
         volumes:
+            - ./certs/vankosoft.lh.crt:/etc/prometheus/vankosoft.lh.crt
+            - ./certs/vankosoft.lh.key:/etc/prometheus/vankosoft.lh.key
+            - ./certs/holeshunter.lh.crt:/etc/prometheus/holeshunter.lh.crt
+            - ./certs/holeshunter.lh.key:/etc/prometheus/holeshunter.lh.key
+            
             - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml
             - ./rules:/etc/prometheus/rules # Matches "rules/*.yml" relative to /etc/prometheus/
             - prometheus_data:/prometheus
@@ -117,6 +128,10 @@ services:
         
         networks:
             - grafana-net
+        
+        extra_hosts:
+            - "vankosoft.lh:10.3.3.2"
+            - "holeshunter.lh:10.3.3.2"
 <% end -%>
 
 <% if @config['dataSources']['graphite']['enabled'] -%>

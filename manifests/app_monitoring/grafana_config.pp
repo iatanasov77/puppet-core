@@ -59,6 +59,15 @@ class vs_core::app_monitoring::grafana_config (
             source  => 'puppet:///modules/vs_core/alertmanager-email.tmpl',
             require => File['monitoring_grafana_datasources_configs'],
         }
+        
+        File { 'app_monitoring_grafana_datasource_prometheus_exporter_blackbox':
+            path    => "${grafanaDirectory}/configs/blackbox.yml",
+            owner   => root,
+            group   => root,
+            mode    => '0644',
+            content => template( 'vs_core/app_monitoring/grafana/configs/blackbox.yml.erb' ),
+            require => File['monitoring_grafana_datasources_configs'],
+        }
     }
     
     ####################################################
@@ -113,6 +122,16 @@ class vs_core::app_monitoring::grafana_config (
                 cache_dir   => '/var/cache/wget',
                 require => File['monitoring_grafana_dashboards'],
             }
+        }
+        
+        #######################################
+        # SSL Certificates
+        #######################################
+        class { 'vs_core::app_monitoring::prometheus_ssl_certificates':
+            grafanaDirectory    => $grafanaDirectory,
+            sslCertificates     => $config['dataSources']['prometheus']['sslCertificates'],
+            # notify              => Service['grafana'],
+            stage               => 'after-main',
         }
     }
 }
