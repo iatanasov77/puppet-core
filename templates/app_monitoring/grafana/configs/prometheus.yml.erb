@@ -15,7 +15,6 @@ alerting:
 
 scrape_configs:
     - job_name: 'prometheus'
-      # scheme: <%= @prometheusConfig['scheme'] %>
       static_configs:
         - targets: ['<%= @prometheusConfig['host'] %>:<%= @prometheusConfig['port'] %>']
 
@@ -26,9 +25,9 @@ scrape_configs:
       tls_config:
           insecure_skip_verify: <%= exporterConfig['skipVerify'] %>
 <% if exporterConfig['sslCrt'] -%>
-          # ca_file: <%= exporterConfig['sslCrt'] %>
-          cert_file: /etc/prometheus/<%= exporterConfig['sslCrt'] %>
-          key_file: /etc/prometheus/<%= exporterConfig['sslKey'] %>
+          # ca_file: /etc/prometheus/certs/<%= exporterConfig['sslCrt'] %>.crt
+          cert_file: /etc/prometheus/certs/<%= exporterConfig['sslCrt'] %>.crt
+          key_file: /etc/prometheus/certs/<%= exporterConfig['sslKey'].key %>
 <% end -%>
 
 <% end -%>

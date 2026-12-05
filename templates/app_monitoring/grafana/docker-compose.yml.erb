@@ -104,11 +104,7 @@ services:
             - alertmanager
         
         volumes:
-            - ./certs/vankosoft.lh.crt:/etc/prometheus/vankosoft.lh.crt
-            - ./certs/vankosoft.lh.key:/etc/prometheus/vankosoft.lh.key
-            - ./certs/holeshunter.lh.crt:/etc/prometheus/holeshunter.lh.crt
-            - ./certs/holeshunter.lh.key:/etc/prometheus/holeshunter.lh.key
-            
+            - ./certs:/etc/prometheus/certs
             - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml
             - ./rules:/etc/prometheus/rules # Matches "rules/*.yml" relative to /etc/prometheus/
             - prometheus_data:/prometheus
