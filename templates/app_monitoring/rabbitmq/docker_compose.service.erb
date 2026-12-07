@@ -1,0 +1,14 @@
+[Unit]
+Description=RabbitMQ
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=<%= @rabbitmqDirectory %>
+
+ExecStart=/usr/bin/docker compose -f <%= @rabbitmqDirectory %>/docker-compose.yml up
+ExecStop=/usr/bin/docker compose -f <%= @rabbitmqDirectory %>/docker-compose.yml down
+
+[Install]
+WantedBy=multi-user.target

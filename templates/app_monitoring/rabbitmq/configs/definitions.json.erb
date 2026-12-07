@@ -1,0 +1,23 @@
+<% require 'json' -%>
+<% require 'pp' -%>
+{
+    "vhosts": [
+        {
+            "name": "/"
+        }
+    ],
+    "users": [
+        {
+            "name": "admin",
+            "password": "<%= @config['adminPass'] %>",
+            "tags": "administrator"
+        }
+    ],
+    "permissions": [],
+    "parameters": [],
+    "policies": [],
+    
+    "exchanges": <%= JSON.pretty_generate( @exchanges ) %>,
+    "queues": <%= JSON.pretty_generate( @queues ) %>,
+    "bindings": <%= JSON.pretty_generate( @bindings ) %>
+}

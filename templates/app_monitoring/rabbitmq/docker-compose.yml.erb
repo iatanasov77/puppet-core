@@ -1,0 +1,34 @@
+services:
+    rabbitmq:
+        image: rabbitmq:<%= @config['version'] %>
+        container_name: rabbitmq
+        restart: always
+        working_dir: '<%= @rabbitmqDirectory %>'
+        
+        ports:
+<% @config['ports'].each do |portId, port| -%>
+<% if portId == 'exchange' -%>
+            - '<%= port %>:5672'
+<% end -%>
+<% if portId == 'manager' -%>
+            - '<%= port %>:15672'
+<% end -%>
+<% if portId == 'prometheusPlugin' -%>
+            - '<%= port %>:15692'
+<% end -%>
+<% end -%>
+
+        networks:
+            - grafana-net
+        
+        environment:
+            RABBITMQ_CONFIG_FILE: /etc/rabbitmq/rabbitmq.conf
+        
+        volumes:
+            - ./configs/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
+            - ./configs/definitions.json:/etc/rabbitmq/definitions.json
+            # - ./configs/enabled_plugins:/etc/rabbitmq/enabled_plugins
+
+networks:
+    grafana-net:
+        external: true
