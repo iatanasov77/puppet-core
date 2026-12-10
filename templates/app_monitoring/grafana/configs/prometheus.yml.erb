@@ -21,6 +21,9 @@ scrape_configs:
 <% @prometheusConfig['exporters'].each do |exporter, exporterConfig| -%>
     - job_name: '<%= exporterConfig['name'] %>'
 
+      static_configs:
+        - targets: <%= exporterConfig['targets'] %>
+
 <% if exporterConfig['tls'] -%>
       tls_config:
           insecure_skip_verify: <%= exporterConfig['skipVerify'] %>
@@ -35,9 +38,6 @@ scrape_configs:
 <% if exporterConfig['scheme'] -%>
       scheme: <%= exporterConfig['scheme'] %>
 <% end -%>
-
-      static_configs:
-        - targets: <%= exporterConfig['targets'] %>
 
 <% if exporterConfig['type'] == 'blackbox-exporter' -%>
       metrics_path: /probe

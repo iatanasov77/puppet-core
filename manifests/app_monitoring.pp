@@ -1,5 +1,6 @@
 class vs_core::app_monitoring (
     Hash $grafanaConfig,
+    Hash $kafkaConfig,
     Hash $rabbitmqConfig,
     
     String $systemd_unit_path   = '/etc/systemd/system',
@@ -8,6 +9,12 @@ class vs_core::app_monitoring (
     if $grafanaConfig['enabled'] {
         class { 'vs_core::app_monitoring::grafana':
             config => $grafanaConfig,
+        }
+    }
+    
+    if $kafkaConfig['enabled'] {
+        class { 'vs_core::app_monitoring::kafka':
+            config  => $kafkaConfig,
         }
     }
     
