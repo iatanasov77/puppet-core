@@ -37,7 +37,7 @@ class vs_core::app_monitoring::kafka (
         
         require         => [
             File['kafka_docker_compose_file'],
-            Class['vs_core::app_monitoring::kafka_prometheus_exporters']
+            Class['vs_core::app_monitoring::kafka_prometheus_exporters'],
         ],
     }
     

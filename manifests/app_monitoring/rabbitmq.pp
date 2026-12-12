@@ -65,6 +65,7 @@ class vs_core::app_monitoring::rabbitmq (
             File['rabbitmq_config'],
             File['rabbitmq_definitions'],
             File['rabbitmq_enabled_plugins'],
+            Class['vs_core::app_monitoring::rabbitmq_definitions'],
         ],
     }
     

@@ -11,4 +11,12 @@ class vs_core::dependencies::final_fixes (
             command => "/opt/vs_devenv/set_default_java.sh ${finalFixes['defaultJava']}",
         }
     }
+    
+    if ( 'dockerContainers' in $finalFixes ) {
+        $finalFixes['dockerContainers'].each |String $name| {
+            Exec{ "Restart Docker Container ${name}":
+                command => "docker container restart ${name}",
+            }
+        }
+    }
 }

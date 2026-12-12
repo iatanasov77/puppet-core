@@ -10,10 +10,19 @@
         {
             "name": "admin",
             "password": "<%= @config['adminPass'] %>",
-            "tags": "administrator"
+            "tags": ["administrator"]
         }
     ],
-    "permissions": [],
+    "permissions": [
+        {
+            "user": "admin",
+            "vhost": "/",
+            "configure": ".*",
+            "write": ".*",
+            "read": ".*"
+        }
+    ]
+    
     "parameters": [],
     "policies": [],
     
