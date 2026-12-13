@@ -29,7 +29,7 @@ class vs_core::app_monitoring::grafana_create_dashboards (
             grafanaHost     => $grafanaHost,
             serviceToken    => $serviceToken,
             dashboard       => $dashboard,
-            require        => [
+            require         => [
                 # Class['vs_core::app_monitoring::grafana_service_token'],
                 File['grafana_debug_dir']
             ],

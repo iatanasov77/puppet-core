@@ -34,9 +34,9 @@ services:
             KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
             KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
             CLUSTER_ID: 'EmptNWtoR4GGWx-BH6nGLQ'
-            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: <%= @config['replicationFactor'] %>
             KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-            KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+            KAFKA_DEFAULT_REPLICATION_FACTOR: <%= @config['replicationFactor'] %>
             KAFKA_MIN_INSYNC_REPLICAS: 2
             
 <% if @config['exporters']['JmxExporter']['enabled'] -%>
