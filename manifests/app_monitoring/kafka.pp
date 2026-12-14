@@ -69,4 +69,10 @@ class vs_core::app_monitoring::kafka (
             Service['kafka']
         ],
     }
+    
+    class { 'vs_core::app_monitoring::kafka_topics':
+        nodes   => $config['nodes'],
+        topics  => $config['topics'],
+        stage   => 'after-main',
+    }
 }
