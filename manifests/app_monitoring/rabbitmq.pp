@@ -30,6 +30,15 @@ class vs_core::app_monitoring::rabbitmq (
         require => File['rabbitmq_configs_dir'],
     }
     
+    File { 'rabbitmqadmin_config':
+        path    => "${rabbitmqDirectory}/configs/rabbitmqadmin.conf",
+        owner   => root,
+        group   => root,
+        mode    => '0644',
+        content => template( 'vs_core/app_monitoring/rabbitmq/configs/rabbitmqadmin.conf.erb' ),
+        require => File['rabbitmq_configs_dir'],
+    }
+    
     File { 'rabbitmq_enabled_plugins':
         path    => "${rabbitmqDirectory}/configs/enabled_plugins",
         owner   => root,

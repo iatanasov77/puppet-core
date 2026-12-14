@@ -30,6 +30,7 @@ services:
         volumes:
             - ./configs/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
             - ./configs/definitions.json:/etc/rabbitmq/definitions.json
+            - ./configs/rabbitmqadmin.conf:/var/lib/rabbitmq/.rabbitmqadmin.conf
             # - ./configs/enabled_plugins:/etc/rabbitmq/enabled_plugins
 
 networks:
