@@ -1,0 +1,17 @@
+#!/bin/bash
+
+case $1 in
+  start)
+    /usr/bin/docker container start prometheus
+    /usr/bin/docker container start grafana
+    ;;
+
+  stop)
+    /usr/bin/docker container stop grafana
+    /usr/bin/docker container stop prometheus
+    ;;
+
+  *)
+    echo "unknown"
+    ;;
+esac

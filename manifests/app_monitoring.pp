@@ -23,4 +23,12 @@ class vs_core::app_monitoring (
             config => $rabbitmqConfig,
         }
     }
+    
+    File { 'monitoring.sh':
+        path    => "/usr/local/bin/monitoring.sh",
+        owner   => root,
+        group   => root,
+        mode    => '0777',
+        content => template( 'vs_core/app_monitoring/monitoring.sh.erb' ),
+    }
 }
