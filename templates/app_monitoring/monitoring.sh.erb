@@ -2,13 +2,14 @@
 
 case $1 in
   start)
-    /usr/bin/docker container start prometheus
-    /usr/bin/docker container start grafana
+    /usr/bin/docker container start prometheus grafana
     ;;
 
   stop)
-    /usr/bin/docker container stop grafana
-    /usr/bin/docker container stop prometheus
+    /usr/bin/docker container stop grafana prometheus
+    
+    # Wait Containers to Stop
+    /usr/bin/docker container wait grafana prometheus
     ;;
 
   *)
