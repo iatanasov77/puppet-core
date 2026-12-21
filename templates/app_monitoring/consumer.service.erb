@@ -1,0 +1,12 @@
+[Unit]
+Description=Monitoring Consumer Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/monitoring_consumers/<%= @consumerKey %>
+Restart=on-abort
+
+[Install]
+WantedBy=projects.mount
