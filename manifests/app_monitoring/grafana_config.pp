@@ -79,6 +79,18 @@ class vs_core::app_monitoring::grafana_config (
         mode    => '0755',
     }
     
+    if ( $config['dataSources']['golioth_websocket_gameplatform_games']['enabled'] ) {
+        $goliothWebsocketGameplatformGamesConfig = $config['dataSources']['golioth_websocket_gameplatform_games']
+        File { 'app_monitoring_grafana_datasource_golioth_websocket_gameplatform_games':
+            path    => "${grafanaDirectory}/datasources/golioth_websocket_gameplatform_games.yaml",
+            owner   => root,
+            group   => root,
+            mode    => '0644',
+            content => template( 'vs_core/app_monitoring/grafana/datasources/golioth-websocket.yaml.erb' ),
+            require => File['monitoring_grafana_datasources'],
+        }
+    }
+    
     if ( $config['dataSources']['prometheus']['enabled'] ) {
         File { 'app_monitoring_grafana_datasource_prometheus':
             path    => "${grafanaDirectory}/datasources/prometheus.yaml",

@@ -19,8 +19,15 @@ services:
         environment:
             GF_AUTH_ANONYMOUS_ENABLED: true
             
+<% if @config['plugins'] -%>
             # add plugins if you want
-            #GF_INSTALL_PLUGINS: []
+            GF_PLUGINS_PREINSTALL: <%= @config['plugins'] %>
+<% end -%>
+
+        extra_hosts:
+<% @config['extraHosts'].each do |host| -%>
+            - "<%= host %>"
+<% end -%>
 
 <% if @config['dataSources']['prometheus']['enabled'] -%>
     
@@ -42,6 +49,27 @@ services:
             - grafana-net
 
 <% @config['dataSources']['prometheus']['exporters'].each do |exporter, exporterConfig| -%>
+
+<% if exporterConfig['type'] == 'websokcet-exporter' -%>
+    <%= exporter %>:
+        image: foxmanx2000/blackbox-websocket-exporter:<%= exporterConfig['version'] %>
+        container_name: <%= exporterConfig['name'] %>
+        restart: always
+        
+        environment:
+            WEBSOCKET_EXPORTER_URI: <%= exporterConfig['uri'] %>
+            WEBSOCKET_EXPORTER_TIMEOUT: 10
+            WEBSOCKET_EXPORTER_LISTEN_ADDR: "0.0.0.0"
+            WEBSOCKET_EXPORTER_LISTEN_PORT: 9802
+        ports:
+            - <%= exporterConfig['port'] %>:9802
+        
+        expose:
+            - <%= exporterConfig['port'] %>
+            
+        networks:
+            - grafana-net
+<% end -%>
 
 <% if exporterConfig['type'] == 'node-exporter' -%>
     <%= exporterConfig['name'] %>:
@@ -126,8 +154,9 @@ services:
             - grafana-net
         
         extra_hosts:
-            - "vankosoft.lh:10.3.3.2"
-            - "holeshunter.lh:10.3.3.2"
+<% @prometheusConfig['extraHosts'].each do |host| -%>
+            - "<%= host %>"
+<% end -%>
 <% end -%>
 
 <% if @config['dataSources']['graphite']['enabled'] -%>
