@@ -50,11 +50,17 @@ services:
 
 <% @config['dataSources']['prometheus']['exporters'].each do |exporter, exporterConfig| -%>
 
-<% if exporterConfig['type'] == 'websokcet-exporter' -%>
+<% if exporterConfig['type'] == 'blackbox-websokcet-exporter' -%>
     <%= exporter %>:
         image: foxmanx2000/blackbox-websocket-exporter:<%= exporterConfig['version'] %>
         container_name: <%= exporterConfig['name'] %>
         restart: always
+        
+        working_dir: '<%= @grafanaDirectory %>'
+        volumes:
+            - ./certs:/usr/local/share/ca-certificates
+        
+        command: update-ca-certificates
         
         environment:
             WEBSOCKET_EXPORTER_URI: <%= exporterConfig['uri'] %>
@@ -69,6 +75,11 @@ services:
             
         networks:
             - grafana-net
+        
+        extra_hosts:
+<% exporterConfig['extraHosts'].each do |host| -%>
+            - "<%= host %>"
+<% end -%>
 <% end -%>
 
 <% if exporterConfig['type'] == 'node-exporter' -%>

@@ -22,7 +22,9 @@ scrape_configs:
     - job_name: '<%= exporterConfig['name'] %>'
 
       static_configs:
+<% if exporterConfig['targets'] -%>
         - targets: <%= exporterConfig['targets'] %>
+<% end -%>
 
 <% if exporterConfig['tls'] -%>
       tls_config:
@@ -62,6 +64,10 @@ scrape_configs:
 
 <% if exporterConfig['type'] == 'vs-mariadb-exporter' -%>
       metrics_path: '/prometheus-exporter/mariadb'
+<% end -%>
+
+<% if exporterConfig['type'] == 'artprima-prometheus-metrics' -%>
+      metrics_path: '/metrics/prometheus'
 <% end -%>
 
 <% end -%>
